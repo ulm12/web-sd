@@ -15,9 +15,15 @@ trait HandlesImageUpload
         bool $removeFlag = false,
     ): ?string {
         if ($request->hasFile($inputKey)) {
+            $newPath = $request->file($inputKey)->store($directory, 'public');
+
+            if (! is_string($newPath) || $newPath === '') {
+                throw new \RuntimeException("Gagal menyimpan gambar pada field {$inputKey}.");
+            }
+
             $this->deleteStoredImage($existingPath);
 
-            return $request->file($inputKey)->store($directory, 'public');
+            return $newPath;
         }
 
         if ($removeFlag) {

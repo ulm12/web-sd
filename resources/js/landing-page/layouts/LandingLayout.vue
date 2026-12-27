@@ -30,6 +30,7 @@ const props = withDefaults(
 const page = usePage();
 const currentUrl = computed(() => page.url.split('?')[0]);
 const { isScrolled } = useLandingNavigation();
+const centeredNavItems = LANDING_NAV_ITEMS.filter((item) => item.href !== '/kontak');
 
 const whatsappUrl = computed(() => buildWhatsappUrl(props.settings.whatsapp));
 
@@ -60,20 +61,28 @@ function isActive(href: string): boolean {
                         />
                     </Link>
                     <nav class="lp-header-nav" aria-label="Navigasi utama">
+                        <Link
+                            v-for="item in centeredNavItems"
+                            :key="item.href"
+                            :href="item.href"
+                            :class="[
+                                'lp-header-link',
+                                isActive(item.href) ? 'is-active' : '',
+                            ]"
+                        >
+                            <span>{{ item.label }}</span>
+                        </Link>
+                    </nav>
                     <Link
-                        v-for="item in LANDING_NAV_ITEMS"
-                        :key="item.href"
-                        :href="item.href"
+                        href="/kontak"
                         :class="[
-                            'lp-header-link',
-                            isActive(item.href)
-                                ? 'is-active'
-                                : '',
+                            'lp-header-contact',
+                            isActive('/kontak') ? 'is-active' : '',
                         ]"
                     >
-                        <span>{{ item.label }}</span>
+                        <Phone class="h-4 w-4" aria-hidden="true" />
+                        <span>Kontak Kami</span>
                     </Link>
-                    </nav>
                 </div>
             </div>
         </header>
