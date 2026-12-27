@@ -926,3 +926,418 @@
         animation-iteration-count: 1 !important;
     }
 }
+
+/* Navigation state: quiet on hover, unmistakable on the current page. */
+.lp-header-link {
+    display: inline-flex;
+    min-height: 2.45rem;
+    align-items: center;
+    padding: 0.35rem 0.05rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.lp-header-link::after {
+    bottom: 0.16rem;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.48);
+    transform: scaleX(0.32);
+    transform-origin: left center;
+    transition:
+        background-color 0.2s ease,
+        height 0.2s ease,
+        transform 0.25s ease;
+}
+
+.lp-header-link:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.lp-header-link:hover::after {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scaleX(1);
+}
+
+.lp-header-link.is-active {
+    color: #fff;
+}
+
+.lp-header-link.is-active::after {
+    height: 2px;
+    background: var(--lp-primary);
+    transform: scaleX(1);
+}
+
+.lp-header-link:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* Footer: a balanced three-column grid with icon-only social links. */
+.lp-footer-content {
+    padding-top: 4.25rem;
+    padding-bottom: 3.5rem;
+}
+
+.lp-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(8.5rem, 0.62fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 5.5rem);
+}
+
+.lp-footer-identity,
+.lp-footer-column {
+    min-width: 0;
+}
+
+.lp-footer-identity > div:first-child {
+    align-items: center;
+}
+
+.lp-footer-identity > p {
+    max-width: 26rem;
+    color: #aeb3bd;
+    font-size: 0.75rem;
+    line-height: 1.85;
+}
+
+.lp-footer-grid h4 {
+    position: relative;
+    margin: 0;
+    padding-bottom: 0.8rem;
+    color: #fff;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.lp-footer-grid h4::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--lp-primary);
+    content: '';
+}
+
+.lp-footer-grid ul {
+    margin-top: 1.15rem;
+}
+
+.lp-footer-grid li {
+    color: #aeb3bd;
+    font-size: 0.73rem;
+    line-height: 1.75;
+}
+
+.lp-footer-grid li + li {
+    margin-top: 0.72rem;
+}
+
+.lp-footer-grid li a {
+    text-decoration: none;
+}
+
+.lp-footer-grid li a:hover {
+    color: white;
+}
+
+.lp-footer-contact-column li {
+    align-items: flex-start;
+}
+
+.lp-footer-contact-column li svg {
+    margin-top: 0.15rem;
+}
+
+.lp-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+}
+
+.lp-social-icon {
+    display: inline-grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.035);
+    color: #d8dbe0;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.lp-social-icon svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+}
+
+.lp-social-icon:hover {
+    transform: translateY(-2px);
+    border-color: var(--lp-primary);
+    background: var(--lp-primary);
+    color: #fff;
+}
+
+.lp-footer-legal {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.lp-footer-bottom {
+    display: flex;
+    min-height: 3.65rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    color: #9297a1;
+    font-size: 0.64rem;
+    line-height: 1.7;
+}
+
+.lp-footer-bottom p {
+    margin: 0;
+}
+
+/* Contact page: contact methods, message form, and location map. */
+.lp-contact-section {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(227, 23, 33, 0.045), transparent 22rem),
+        #f7f7f5;
+}
+
+.lp-contact-grid {
+    align-items: start;
+}
+
+.lp-contact-info-card,
+.lp-contact-form-card {
+    height: 100%;
+    border-color: #e7e6e2;
+    border-radius: 0.8rem;
+    box-shadow: 0 14px 38px rgba(22, 24, 30, 0.055);
+}
+
+.lp-contact-info-card h2,
+.lp-contact-form-card h2 {
+    letter-spacing: -0.025em;
+}
+
+.lp-contact-info-card li > div:first-child {
+    border-radius: 0.7rem;
+}
+
+.lp-contact-map-card {
+    overflow: hidden;
+    border: 1px solid #e7e6e2;
+    border-radius: 0.85rem;
+    background: white;
+    box-shadow: 0 14px 38px rgba(22, 24, 30, 0.055);
+}
+
+.lp-contact-map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.65rem;
+    border-bottom: 1px solid #eeece8;
+}
+
+.lp-contact-map-heading p {
+    margin: 0 0 0.35rem;
+    color: var(--lp-primary);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+
+.lp-contact-map-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.lp-contact-map-pin {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(227, 23, 33, 0.12);
+    border-radius: 50%;
+    background: rgba(227, 23, 33, 0.07);
+    color: var(--lp-primary);
+}
+
+.lp-contact-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.8fr);
+}
+
+.lp-contact-map-frame {
+    min-height: 22rem;
+    background: #e7e9e7;
+}
+
+.lp-contact-map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    border: 0;
+}
+
+.lp-contact-map-empty {
+    display: flex;
+    min-height: 22rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    color: #777d86;
+    text-align: center;
+}
+
+.lp-contact-map-empty svg {
+    color: var(--lp-primary);
+}
+
+.lp-contact-map-empty p {
+    max-width: 16rem;
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.lp-contact-map-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background:
+        radial-gradient(circle at 100% 0, rgba(227, 23, 33, 0.12), transparent 14rem),
+        #15171c;
+    color: #fff;
+}
+
+.lp-contact-map-label {
+    color: #ff858b;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.lp-contact-map-details > p {
+    margin: 0.8rem 0 1.4rem;
+    color: #f1f2f3;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.lp-contact-map-hours,
+.lp-contact-map-phone {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    color: #c1c5cc;
+    font-size: 0.7rem;
+    line-height: 1.65;
+}
+
+.lp-contact-map-hours svg,
+.lp-contact-map-phone svg {
+    margin-top: 0.1rem;
+    color: #ff777d;
+}
+
+.lp-contact-map-phone {
+    color: #fff;
+    text-decoration: none;
+}
+
+.lp-contact-map-phone:hover {
+    color: #ff858b;
+}
+
+@media (max-width: 900px) {
+    .lp-footer-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.7fr) minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    .lp-contact-map-layout {
+        grid-template-columns: minmax(0, 1.45fr) minmax(13rem, 0.85fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .lp-footer-content {
+        padding-top: 3.25rem;
+        padding-bottom: 2.75rem;
+    }
+
+    .lp-footer-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2.25rem 1.5rem;
+    }
+
+    .lp-footer-identity {
+        grid-column: 1 / -1;
+    }
+
+    .lp-footer-bottom {
+        min-height: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .lp-contact-map-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lp-contact-map-frame,
+    .lp-contact-map-frame iframe,
+    .lp-contact-map-empty {
+        min-height: 16rem;
+    }
+
+    .lp-contact-map-heading {
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .lp-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lp-footer-identity {
+        grid-column: auto;
+    }
+}

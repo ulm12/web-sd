@@ -2,7 +2,6 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import {
     Clock,
-    ExternalLink,
     Mail,
     MapPin,
     MessageCircle,
@@ -94,12 +93,12 @@ function isActive(href: string): boolean {
             <MessageCircle class="h-5 w-5" />
         </Link>
 
-        <!-- Footer with Embedded Location Map -->
+        <!-- School footer -->
         <footer class="lp-footer">
-            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-                <div class="grid items-start gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+            <div class="lp-footer-content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="lp-footer-grid">
                     <!-- Column 1: School Identity -->
-                    <div class="sm:col-span-2 lg:col-span-3">
+                    <div class="lp-footer-identity">
                         <div class="flex items-center gap-3.5">
                             <SchoolCrest
                                 :logo-url="settings.logo_url"
@@ -131,52 +130,45 @@ function isActive(href: string): boolean {
                             }}
                         </p>
 
-                        <div class="mt-5 flex flex-wrap gap-2.5">
+                        <div class="lp-footer-socials" role="group" aria-label="Media sosial sekolah">
                             <a
                                 v-if="whatsappUrl"
                                 :href="whatsappUrl"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 rounded bg-[#E31721] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#b81018]"
+                                class="lp-social-icon"
+                                aria-label="WhatsApp"
+                                title="WhatsApp"
                             >
-                                <MessageCircle class="h-3.5 w-3.5" />
-                                WhatsApp
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 1.8 17.8L.2 23.7l6-1.6A11.9 11.9 0 0 0 20.5 3.5ZM12 21.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21.1Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.8.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z" /></svg>
                             </a>
                             <a
                                 v-if="settings.facebook_url"
                                 :href="settings.facebook_url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 rounded border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-[#E31721] hover:text-white"
+                                class="lp-social-icon"
+                                aria-label="Facebook"
+                                title="Facebook"
                             >
-                                Facebook
-                                <ExternalLink class="h-3 w-3" />
-                            </a>
-                            <a
-                                v-if="settings.instagram_url"
-                                :href="settings.instagram_url"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 rounded border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-[#E31721] hover:text-white"
-                            >
-                                Instagram
-                                <ExternalLink class="h-3 w-3" />
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.5-4 4.2v2.3H7.7V13h2.7v8h3.1Z" /></svg>
                             </a>
                             <a
                                 v-if="settings.youtube_url"
                                 :href="settings.youtube_url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 rounded border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-[#E31721] hover:text-white"
+                                class="lp-social-icon"
+                                aria-label="YouTube"
+                                title="YouTube"
                             >
-                                YouTube
-                                <ExternalLink class="h-3 w-3" />
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" /></svg>
                             </a>
                         </div>
                     </div>
 
                     <!-- Column 2: Navigation -->
-                    <div class="lg:col-span-2">
+                    <div class="lp-footer-column">
                         <h4
                             class="text-xs font-bold tracking-[0.16em] text-white uppercase"
                         >
@@ -210,7 +202,7 @@ function isActive(href: string): boolean {
                     </div>
 
                     <!-- Column 3: Contact Info -->
-                    <div class="lg:col-span-3">
+                    <div class="lp-footer-column lp-footer-contact-column">
                         <h4
                             class="text-xs font-bold tracking-[0.16em] text-white uppercase"
                         >
@@ -258,57 +250,17 @@ function isActive(href: string): boolean {
                         </ul>
                     </div>
 
-                    <!-- Column 4: Peta Lokasi Sekolah -->
-                    <div class="sm:col-span-2 lg:col-span-4">
-                        <div class="flex items-center justify-between">
-                            <h4
-                                class="text-xs font-bold tracking-[0.16em] text-white uppercase"
-                            >
-                                Peta Lokasi Sekolah
-                            </h4>
-                            <span
-                                class="text-[11px] font-medium text-slate-400"
-                            >
-                                Jangga Baru, Batang Hari
-                            </span>
-                        </div>
-                        <div
-                            class="mt-4 overflow-hidden rounded-lg border border-slate-700/80 bg-slate-900"
-                        >
-                            <iframe
-                                v-if="settings.map_embed_url"
-                                :src="settings.map_embed_url"
-                                class="lp-footer-map"
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                :title="`Peta Lokasi ${settings.school_name}`"
-                                allowfullscreen
-                            />
-                            <div
-                                v-else
-                                class="flex h-[230px] flex-col items-center justify-center p-6 text-center text-xs text-slate-400"
-                            >
-                                <MapPin class="mb-2 h-6 w-6 text-[#E31721]" />
-                                <p>
-                                    URL Peta Lokasi belum diatur. Silakan atur
-                                    melalui Dashboard Admin.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <div class="border-t border-slate-800 bg-[#0b0d11]">
-                <div
-                    class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8"
-                >
+            <div class="lp-footer-legal">
+                <div class="lp-footer-bottom mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <p>
                         &copy; {{ new Date().getFullYear() }}
                         {{ settings.school_name }}. Seluruh hak cipta
                         dilindungi.
                     </p>
-                    <p>Desa Jangga Baru, Kec. Batin XXIV, Kab. Batang Hari</p>
+                    <p>{{ settings.address || 'Desa Jangga Baru, Kec. Batin XXIV, Kab. Batang Hari' }}</p>
                 </div>
             </div>
         </footer>

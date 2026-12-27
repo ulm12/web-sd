@@ -65,13 +65,13 @@ function submit() {
             </div>
         </section>
 
-        <section class="bg-slate-50 py-14 sm:py-16">
+        <section class="lp-contact-section bg-slate-50 py-14 sm:py-16">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="grid gap-10 lg:grid-cols-12">
+                <div class="lp-contact-grid grid gap-8 lg:grid-cols-12">
                     <!-- Informasi Kontak -->
                     <div class="space-y-6 lg:col-span-5">
                         <div
-                            class="rounded-xl border border-slate-200 bg-white p-7 shadow-sm"
+                            class="lp-contact-info-card rounded-xl border border-slate-200 bg-white p-7 shadow-sm"
                         >
                             <h2 class="text-lg font-bold text-slate-900">
                                 Informasi Kontak Resmi
@@ -167,7 +167,7 @@ function submit() {
                     <!-- Form Kirim Pesan -->
                     <div class="lg:col-span-7">
                         <div
-                            class="rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9"
+                            class="lp-contact-form-card rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9"
                         >
                             <h2 class="text-lg font-bold text-slate-900">
                                 Kirim Pesan Langsung
@@ -294,6 +294,47 @@ function submit() {
                             </form>
                         </div>
                     </div>
+
+                    <!-- Peta lokasi sekolah -->
+                    <section class="lp-contact-map-card lg:col-span-12">
+                        <div class="lp-contact-map-heading">
+                            <div>
+                                <p>LOKASI SEKOLAH</p>
+                                <h2>Temukan kami di Jangga Baru</h2>
+                            </div>
+                            <span class="lp-contact-map-pin" aria-hidden="true">
+                                <MapPin class="h-5 w-5" />
+                            </span>
+                        </div>
+                        <div class="lp-contact-map-layout">
+                            <div class="lp-contact-map-frame">
+                                <iframe
+                                    v-if="settings.map_embed_url"
+                                    :src="settings.map_embed_url"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    :title="`Peta lokasi ${settings.school_name}`"
+                                    allowfullscreen
+                                />
+                                <div v-else class="lp-contact-map-empty">
+                                    <MapPin class="h-7 w-7" />
+                                    <p>Peta lokasi belum diatur oleh admin sekolah.</p>
+                                </div>
+                            </div>
+                            <aside class="lp-contact-map-details">
+                                <span class="lp-contact-map-label">ALAMAT KAMI</span>
+                                <p>{{ settings.address || 'Jangga Baru, Kabupaten Batang Hari, Jambi' }}</p>
+                                <div v-if="settings.operating_hours" class="lp-contact-map-hours">
+                                    <Clock class="h-4 w-4 shrink-0" />
+                                    <span>{{ settings.operating_hours }}</span>
+                                </div>
+                                <a v-if="settings.phone" :href="`tel:${settings.phone}`" class="lp-contact-map-phone">
+                                    <Phone class="h-4 w-4" />
+                                    {{ settings.phone }}
+                                </a>
+                            </aside>
+                        </div>
+                    </section>
                 </div>
             </div>
         </section>
