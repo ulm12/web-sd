@@ -86,7 +86,9 @@ function removeItem(id: number) {
     <Head title="Kelola Fasilitas" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 md:p-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <h1 class="text-2xl font-bold">Kelola Fasilitas Sekolah</h1>
                 <p class="mt-1 text-sm text-muted-foreground">
@@ -138,15 +140,24 @@ function removeItem(id: number) {
                     </span>
                 </div>
                 <div class="flex flex-1 flex-col p-4">
-                    <div class="flex items-center justify-between text-xs text-muted-foreground">
-                        <span class="font-bold text-[#E31721]">{{ item.category }}</span>
+                    <div
+                        class="flex items-center justify-between text-xs text-muted-foreground"
+                    >
+                        <span class="font-bold text-[#E31721]">{{
+                            item.category
+                        }}</span>
                         <span>{{ item.condition }}</span>
                     </div>
                     <h2 class="mt-2 text-base font-bold">{{ item.name }}</h2>
-                    <p v-if="item.capacity" class="mt-1 text-xs text-muted-foreground">
+                    <p
+                        v-if="item.capacity"
+                        class="mt-1 text-xs text-muted-foreground"
+                    >
                         Kapasitas: {{ item.capacity }}
                     </p>
-                    <div class="mt-auto flex items-center justify-end gap-2 border-t border-border pt-3">
+                    <div
+                        class="mt-auto flex items-center justify-end gap-2 border-t border-border pt-3"
+                    >
                         <button
                             type="button"
                             class="inline-flex cursor-pointer items-center gap-1 rounded border border-border px-2.5 py-1 text-xs font-semibold hover:bg-muted"
@@ -170,25 +181,49 @@ function removeItem(id: number) {
             v-if="isModalOpen"
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-            <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl">
-                <div class="flex items-center justify-between border-b border-border pb-3">
+            <div
+                class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl"
+            >
+                <div
+                    class="flex items-center justify-between border-b border-border pb-3"
+                >
                     <h2 class="text-lg font-bold">
-                        {{ editingId ? 'Edit Fasilitas' : 'Tambah Fasilitas Baru' }}
+                        {{
+                            editingId
+                                ? 'Edit Fasilitas'
+                                : 'Tambah Fasilitas Baru'
+                        }}
                     </h2>
-                    <button type="button" class="cursor-pointer p-1" @click="isModalOpen = false">
+                    <button
+                        type="button"
+                        class="cursor-pointer p-1"
+                        @click="isModalOpen = false"
+                    >
                         <X class="h-5 w-5" />
                     </button>
                 </div>
 
                 <form class="mt-4 space-y-4" @submit.prevent="submit">
                     <div>
-                        <label class="text-xs font-semibold uppercase">Nama Fasilitas *</label>
-                        <input v-model="form.name" type="text" required class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                        <label class="text-xs font-semibold uppercase"
+                            >Nama Fasilitas *</label
+                        >
+                        <input
+                            v-model="form.name"
+                            type="text"
+                            required
+                            class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                        />
                     </div>
                     <div class="grid gap-4 sm:grid-cols-3">
                         <div>
-                            <label class="text-xs font-semibold uppercase">Kategori</label>
-                            <select v-model="form.category" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm">
+                            <label class="text-xs font-semibold uppercase"
+                                >Kategori</label
+                            >
+                            <select
+                                v-model="form.category"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            >
                                 <option>Ruang Belajar</option>
                                 <option>Penunjang</option>
                                 <option>Olahraga & Seni</option>
@@ -196,42 +231,83 @@ function removeItem(id: number) {
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Kondisi</label>
-                            <select v-model="form.condition" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm">
+                            <label class="text-xs font-semibold uppercase"
+                                >Kondisi</label
+                            >
+                            <select
+                                v-model="form.condition"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            >
                                 <option>Sangat Baik</option>
                                 <option>Baik</option>
                                 <option>Perlu Perbaikan</option>
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Kapasitas</label>
-                            <input v-model="form.capacity" type="text" placeholder="Contoh: 28 Siswa" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Kapasitas</label
+                            >
+                            <input
+                                v-model="form.capacity"
+                                type="text"
+                                placeholder="Contoh: 28 Siswa"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                     </div>
                     <div>
-                        <label class="text-xs font-semibold uppercase">Deskripsi</label>
-                        <textarea v-model="form.description" rows="3" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                        <label class="text-xs font-semibold uppercase"
+                            >Deskripsi</label
+                        >
+                        <textarea
+                            v-model="form.description"
+                            rows="3"
+                            class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                        />
                     </div>
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label class="text-xs font-semibold uppercase">Foto Fasilitas</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Foto Fasilitas</label
+                            >
                             <input
                                 type="file"
                                 accept="image/*"
                                 class="mt-1 w-full text-xs"
-                                @change="form.image = ($event.target as HTMLInputElement).files?.[0] ?? null"
+                                @change="
+                                    form.image =
+                                        ($event.target as HTMLInputElement)
+                                            .files?.[0] ?? null
+                                "
                             />
                         </div>
                         <div class="flex items-center gap-2 pt-4">
-                            <input id="fac_feat" v-model="form.is_featured" type="checkbox" class="h-4 w-4 accent-[#E31721]" />
-                            <label for="fac_feat" class="text-sm font-medium">Tampilkan di Beranda</label>
+                            <input
+                                id="fac_feat"
+                                v-model="form.is_featured"
+                                type="checkbox"
+                                class="h-4 w-4 accent-[#E31721]"
+                            />
+                            <label for="fac_feat" class="text-sm font-medium"
+                                >Tampilkan di Beranda</label
+                            >
                         </div>
                     </div>
-                    <div class="flex justify-end gap-2 border-t border-border pt-4">
-                        <button type="button" class="cursor-pointer rounded-lg border border-border px-4 py-2 text-xs font-semibold" @click="isModalOpen = false">
+                    <div
+                        class="flex justify-end gap-2 border-t border-border pt-4"
+                    >
+                        <button
+                            type="button"
+                            class="cursor-pointer rounded-lg border border-border px-4 py-2 text-xs font-semibold"
+                            @click="isModalOpen = false"
+                        >
                             Batal
                         </button>
-                        <button type="submit" :disabled="form.processing" class="cursor-pointer rounded-lg bg-[#E31721] px-5 py-2 text-xs font-bold text-white uppercase">
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="cursor-pointer rounded-lg bg-[#E31721] px-5 py-2 text-xs font-bold text-white uppercase"
+                        >
                             {{ form.processing ? 'Menyimpan...' : 'Simpan' }}
                         </button>
                     </div>

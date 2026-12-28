@@ -107,7 +107,7 @@ const filteredAchievements = computed(() => {
                                 }}</span>
                                 <span
                                     class="text-xs font-semibold text-slate-500"
-                                    style="text-align: right; flex: 1;"
+                                    style="text-align: right; flex: 1"
                                 >
                                     Tingkat {{ item.level }}
                                 </span>

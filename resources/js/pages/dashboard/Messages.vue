@@ -50,7 +50,8 @@ function removeMessage(id: number) {
         <div>
             <h1 class="text-2xl font-bold">Pesan Masuk dari Kontak Kami</h1>
             <p class="mt-1 text-sm text-muted-foreground">
-                Daftar pesan yang dikirim pengunjung melalui halaman Kontak Kami.
+                Daftar pesan yang dikirim pengunjung melalui halaman Kontak
+                Kami.
             </p>
         </div>
 
@@ -71,7 +72,9 @@ function removeMessage(id: number) {
                     msg.is_read ? 'border-border' : 'border-[#E31721]/60',
                 ]"
             >
-                <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                <div
+                    class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start"
+                >
                     <div>
                         <div class="flex items-center gap-2">
                             <span
@@ -80,12 +83,21 @@ function removeMessage(id: number) {
                             >
                                 Baru
                             </span>
-                            <h2 class="text-base font-bold">{{ msg.subject }}</h2>
+                            <h2 class="text-base font-bold">
+                                {{ msg.subject }}
+                            </h2>
                         </div>
                         <p class="mt-1 text-xs text-muted-foreground">
-                            Dari: <strong class="text-foreground">{{ msg.name }}</strong>
-                            <span v-if="msg.email"> &bull; {{ msg.email }}</span>
-                            <span v-if="msg.phone"> &bull; {{ msg.phone }}</span>
+                            Dari:
+                            <strong class="text-foreground">{{
+                                msg.name
+                            }}</strong>
+                            <span v-if="msg.email">
+                                &bull; {{ msg.email }}</span
+                            >
+                            <span v-if="msg.phone">
+                                &bull; {{ msg.phone }}</span
+                            >
                             &bull; {{ formatIndonesianDate(msg.created_at) }}
                         </p>
                     </div>
@@ -96,7 +108,11 @@ function removeMessage(id: number) {
                             @click="toggleRead(msg.id)"
                         >
                             <Check class="h-3.5 w-3.5" />
-                            {{ msg.is_read ? 'Tandai Belum Dibaca' : 'Tandai Dibaca' }}
+                            {{
+                                msg.is_read
+                                    ? 'Tandai Belum Dibaca'
+                                    : 'Tandai Dibaca'
+                            }}
                         </button>
                         <button
                             type="button"
@@ -107,7 +123,9 @@ function removeMessage(id: number) {
                         </button>
                     </div>
                 </div>
-                <p class="mt-3 text-sm leading-relaxed whitespace-pre-line text-foreground/90">
+                <p
+                    class="mt-3 text-sm leading-relaxed whitespace-pre-line text-foreground/90"
+                >
                     {{ msg.message }}
                 </p>
             </div>

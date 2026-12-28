@@ -116,13 +116,13 @@ const filteredNews = computed(() => {
                                 v-else
                                 class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-[#3a090e] text-white"
                             >
-                                <Newspaper
-                                    class="h-11 w-11 text-[#E31721]"
-                                />
+                                <Newspaper class="h-11 w-11 text-[#E31721]" />
                             </div>
                         </Link>
                         <div class="flex flex-1 flex-col p-6">
-                            <div class="flex items-center justify-between gap-2">
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
                                 <span class="lp-badge-red">{{
                                     article.category
                                 }}</span>

@@ -173,8 +173,8 @@ function submit() {
                                 Kirim Pesan Langsung
                             </h2>
                             <p class="mt-1 text-sm text-slate-500">
-                                Pesan Anda akan langsung tersimpan dan diteruskan
-                                ke admin sekolah.
+                                Pesan Anda akan langsung tersimpan dan
+                                diteruskan ke admin sekolah.
                             </p>
 
                             <div
@@ -185,7 +185,10 @@ function submit() {
                                 <span>{{ flashSuccess }}</span>
                             </div>
 
-                            <form class="mt-6 space-y-5" @submit.prevent="submit">
+                            <form
+                                class="mt-6 space-y-5"
+                                @submit.prevent="submit"
+                            >
                                 <div class="grid gap-5 sm:grid-cols-2">
                                     <div>
                                         <label
@@ -318,17 +321,34 @@ function submit() {
                                 />
                                 <div v-else class="lp-contact-map-empty">
                                     <MapPin class="h-7 w-7" />
-                                    <p>Peta lokasi belum diatur oleh admin sekolah.</p>
+                                    <p>
+                                        Peta lokasi belum diatur oleh admin
+                                        sekolah.
+                                    </p>
                                 </div>
                             </div>
                             <aside class="lp-contact-map-details">
-                                <span class="lp-contact-map-label">ALAMAT KAMI</span>
-                                <p>{{ settings.address || 'Jangga Baru, Kabupaten Batang Hari, Jambi' }}</p>
-                                <div v-if="settings.operating_hours" class="lp-contact-map-hours">
+                                <span class="lp-contact-map-label"
+                                    >ALAMAT KAMI</span
+                                >
+                                <p>
+                                    {{
+                                        settings.address ||
+                                        'Jangga Baru, Kabupaten Batang Hari, Jambi'
+                                    }}
+                                </p>
+                                <div
+                                    v-if="settings.operating_hours"
+                                    class="lp-contact-map-hours"
+                                >
                                     <Clock class="h-4 w-4 shrink-0" />
                                     <span>{{ settings.operating_hours }}</span>
                                 </div>
-                                <a v-if="settings.phone" :href="`tel:${settings.phone}`" class="lp-contact-map-phone">
+                                <a
+                                    v-if="settings.phone"
+                                    :href="`tel:${settings.phone}`"
+                                    class="lp-contact-map-phone"
+                                >
                                     <Phone class="h-4 w-4" />
                                     {{ settings.phone }}
                                 </a>

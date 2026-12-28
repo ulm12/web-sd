@@ -47,9 +47,7 @@ defineProps<{
                         {{ article.author_name }}
                     </span>
                 </div>
-                <h1
-                    class="mt-4 text-2xl leading-tight font-bold sm:text-4xl"
-                >
+                <h1 class="mt-4 text-2xl leading-tight font-bold sm:text-4xl">
                     {{ article.title }}
                 </h1>
             </div>
@@ -99,9 +97,7 @@ defineProps<{
                                     v-else
                                     class="flex h-full w-full items-center justify-center bg-slate-800 text-white"
                                 >
-                                    <Newspaper
-                                        class="h-8 w-8 text-[#E31721]"
-                                    />
+                                    <Newspaper class="h-8 w-8 text-[#E31721]" />
                                 </div>
                             </div>
                             <div class="p-4">
