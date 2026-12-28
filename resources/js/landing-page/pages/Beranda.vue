@@ -63,6 +63,14 @@ const { activePillarIndex, selectPillar } = useHeroPillarRotation(
 );
 
 const heroSlides = computed(() => {
+    const managedImages = props.settings.hero_images.map(
+        (image) => image.image_url,
+    );
+
+    if (managedImages.length > 0) {
+        return [...new Set(managedImages)];
+    }
+
     const images = [
         props.settings.hero_image_url,
         ...props.facilities.map((item) => item.image_url),
@@ -119,9 +127,7 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
             <div
                 class="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 py-12 text-center sm:px-6"
             >
-                <h1
-                    class="lp-hero-title mt-5 font-bold text-white"
-                >
+                <h1 class="lp-hero-title mt-5 font-bold text-white">
                     {{ settings.hero_title }}
                 </h1>
                 <p v-if="settings.tagline" class="lp-hero-tagline">
@@ -132,8 +138,12 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                         :href="settings.hero_cta_link || '/profil'"
                         class="lp-btn-primary"
                     >
-                        <span>{{ settings.hero_cta_text || 'SELENGKAPNYA' }}</span>
-                        <span class="lp-hero-cta-arrow" aria-hidden="true">&#8599;</span>
+                        <span>{{
+                            settings.hero_cta_text || 'SELENGKAPNYA'
+                        }}</span>
+                        <span class="lp-hero-cta-arrow" aria-hidden="true"
+                            >&#8599;</span
+                        >
                     </Link>
                 </div>
                 <div
@@ -153,19 +163,6 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                         :aria-pressed="activeSlideIndex === index"
                         @click="selectSlide(index)"
                     />
-                    <span>{{ String(activeSlideIndex + 1).padStart(2, '0') }}</span>
-                    <span class="lp-hero-pagination-divider">/</span>
-                    <span>{{ String(heroSlides.length).padStart(2, '0') }}</span>
-                    <button
-                        type="button"
-                        class="lp-hero-play-toggle"
-                        :aria-label="isPlaying ? 'Jeda slider foto' : 'Putar slider foto'"
-                        :aria-pressed="isPlaying"
-                        @click="isPlaying ? stop() : start()"
-                    >
-                        <Pause v-if="isPlaying" class="h-3 w-3" />
-                        <Play v-else class="h-3 w-3" />
-                    </button>
                 </div>
             </div>
         </section>
@@ -224,7 +221,9 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                             <div
                                 class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center"
                             >
-                                <p class="text-2xl font-extrabold text-[#E31721]">
+                                <p
+                                    class="text-2xl font-extrabold text-[#E31721]"
+                                >
                                     {{ settings.student_count }}
                                 </p>
                                 <p
@@ -236,7 +235,9 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                             <div
                                 class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center"
                             >
-                                <p class="text-2xl font-extrabold text-[#E31721]">
+                                <p
+                                    class="text-2xl font-extrabold text-[#E31721]"
+                                >
                                     {{ settings.teacher_count }}
                                 </p>
                                 <p
@@ -248,7 +249,9 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                             <div
                                 class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center"
                             >
-                                <p class="text-2xl font-extrabold text-[#E31721]">
+                                <p
+                                    class="text-2xl font-extrabold text-[#E31721]"
+                                >
                                     {{ settings.study_group_count }}
                                 </p>
                                 <p
@@ -260,7 +263,9 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                             <div
                                 class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center"
                             >
-                                <p class="text-2xl font-extrabold text-[#E31721]">
+                                <p
+                                    class="text-2xl font-extrabold text-[#E31721]"
+                                >
                                     {{ settings.accreditation || 'B' }}
                                 </p>
                                 <p
@@ -329,13 +334,8 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <div class="flex items-center gap-2">
-                                <span class="lp-badge-red">{{
-                                    item.category
-                                }}</span>
-                                <span
-                                    class="text-xs font-medium text-slate-500"
-                                >
-                                    {{ item.level }}
+                                <span class="lp-badge-red">
+                                    {{ item.category }}
                                 </span>
                             </div>
                             <h3
@@ -397,9 +397,7 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                                 v-else
                                 class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-white"
                             >
-                                <Building2
-                                    class="h-11 w-11 text-[#E31721]"
-                                />
+                                <Building2 class="h-11 w-11 text-[#E31721]" />
                             </div>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
@@ -466,13 +464,13 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                                 v-else
                                 class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-[#3a090e] text-white"
                             >
-                                <Newspaper
-                                    class="h-10 w-10 text-[#E31721]"
-                                />
+                                <Newspaper class="h-10 w-10 text-[#E31721]" />
                             </div>
                         </Link>
                         <div class="flex flex-1 flex-col p-5">
-                            <div class="flex items-center justify-between gap-2">
+                            <div
+                                class="flex items-center justify-between gap-2"
+                            >
                                 <span class="lp-badge-red">{{
                                     article.category
                                 }}</span>

@@ -3,16 +3,18 @@
 namespace Database\Seeders;
 
 use App\Models\Achievement;
+use App\Models\ContactSetting;
 use App\Models\Facility;
+use App\Models\HomeSetting;
 use App\Models\News;
-use App\Models\SchoolSetting;
+use App\Models\ProfileSetting;
 use Illuminate\Database\Seeder;
 
 class LandingContentSeeder extends Seeder
 {
     public function run(): void
     {
-        SchoolSetting::updateOrCreate(
+        HomeSetting::updateOrCreate(
             ['id' => 1],
             [
                 'school_name' => 'SDN 138/1 Jangga Baru',
@@ -21,7 +23,11 @@ class LandingContentSeeder extends Seeder
                 'hero_title' => 'Mewujudkan Generasi Cerdas & Berkarakter',
                 'hero_cta_text' => 'SELENGKAPNYA',
                 'hero_cta_link' => '/profil',
-            ],
+            ]
+        );
+
+        ProfileSetting::updateOrCreate(
+            ['id' => 1],
             [
                 'principal_name' => 'Asep Suriana, S.Pd.',
                 'principal_title' => 'Kepala Sekolah SDN 138/1 Jangga Baru',
@@ -34,6 +40,12 @@ class LandingContentSeeder extends Seeder
                 'student_count' => 248,
                 'teacher_count' => 16,
                 'study_group_count' => 9,
+            ]
+        );
+
+        ContactSetting::updateOrCreate(
+            ['id' => 1],
+            [
                 'address' => 'Jl. Lintas Jangga Baru, Desa Jangga Baru, Kec. Batin XXIV, Kab. Batang Hari, Jambi 36656',
                 'phone' => '(0743) 21138',
                 'email' => 'info@sdn138janggabaru.sch.id',
