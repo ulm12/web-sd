@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { CheckCircle2, School, Target, Users } from '@lucide/vue';
+import { School } from '@lucide/vue';
 import { computed } from 'vue';
 import SectionHeader from '@/landing-page/components/SectionHeader.vue';
 import {
@@ -137,54 +137,27 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
         </section>
 
         <!-- Visi & Misi -->
-        <section class="border-t border-slate-200 bg-slate-50 py-16">
+        <section class="lp-vision-section">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="grid gap-8 lg:grid-cols-12">
-                    <div
-                        class="rounded-xl border-t-4 border-[#E31721] bg-white p-8 shadow-sm lg:col-span-5"
-                    >
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E31721]/10 text-[#E31721]"
-                            >
-                                <Target class="h-5 w-5" />
-                            </div>
-                            <h2 class="text-xl font-bold text-slate-900">
-                                Visi Sekolah
-                            </h2>
+                <div class="lp-vision-layout">
+                    <article class="lp-vision-statement">
+                        <div class="lp-vision-copy">
+                            <p class="lp-vision-label">VISI SEKOLAH</p>
+                            <h2>{{ settings.vision }}</h2>
+                            <span class="lp-vision-rule" aria-hidden="true"></span>
                         </div>
-                        <p
-                            class="mt-5 text-base leading-relaxed font-medium text-slate-700"
-                        >
-                            "{{ settings.vision }}"
-                        </p>
-                    </div>
+                    </article>
 
-                    <div
-                        class="rounded-xl border-t-4 border-slate-900 bg-white p-8 shadow-sm lg:col-span-7"
-                    >
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E31721]/10 text-[#E31721]"
-                            >
-                                <Users class="h-5 w-5" />
-                            </div>
-                            <h2 class="text-xl font-bold text-slate-900">
-                                Misi Sekolah
-                            </h2>
+                    <div class="lp-mission-list">
+                        <div class="lp-mission-heading">
+                            <p class="lp-mission-label">MISI SEKOLAH</p>
                         </div>
-                        <ul class="mt-5 space-y-3">
-                            <li
-                                v-for="(line, index) in missionLines"
-                                :key="index"
-                                class="flex items-start gap-3 text-sm leading-relaxed text-slate-600 sm:text-base"
-                            >
-                                <CheckCircle2
-                                    class="mt-0.5 h-5 w-5 shrink-0 text-[#E31721]"
-                                />
-                                <span>{{ line }}</span>
+                        <ol>
+                            <li v-for="(line, index) in missionLines" :key="index">
+                                <span class="lp-mission-number">{{ String(index + 1).padStart(2, '0') }}</span>
+                                <p>{{ line }}</p>
                             </li>
-                        </ul>
+                        </ol>
                     </div>
                 </div>
 

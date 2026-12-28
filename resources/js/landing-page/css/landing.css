@@ -1637,3 +1637,144 @@
         transition: none;
     }
 }
+
+/* Editorial vision and mission: one statement panel beside numbered principles. */
+.lp-vision-section {
+    overflow: hidden;
+    padding: clamp(4rem, 8vw, 7rem) 0;
+    border-top: 1px solid #e8e4de;
+    background:
+        radial-gradient(circle at 92% 14%, rgba(227, 23, 33, 0.045), transparent 20rem),
+        #f7f6f2;
+}
+
+.lp-vision-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid #d8d5cf;
+    color: #76736e;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.lp-vision-heading p { margin: 0; }
+.lp-vision-heading span { color: var(--lp-primary); }
+
+.lp-vision-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: stretch;
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.lp-vision-statement {
+    position: relative;
+    display: flex;
+    min-height: 27rem;
+    overflow: hidden;
+    align-items: flex-end;
+    padding: clamp(1.7rem, 4vw, 3.5rem);
+    background:var(--lp-primary);
+    border-radius: 0.75rem;
+    color: #fff;
+}
+
+.lp-vision-statement::after {
+    position: absolute;
+    top: -5rem;
+    right: -4rem;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgba(255, 255, 255, 0.025), 0 0 0 4rem rgba(255, 255, 255, 0.018);
+    content: '';
+}
+
+.lp-vision-index {
+    position: absolute;
+    top: 0.55rem;
+    right: 1.1rem;
+    color: rgba(255, 255, 255, 0.055);
+    font-size: clamp(9rem, 19vw, 17rem);
+    font-weight: 700;
+    letter-spacing: -0.1em;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.lp-vision-copy { position: relative; z-index: 1; max-width: 35rem; }
+.lp-vision-label {
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+
+.lp-mission-label {
+    margin: 0;
+    color: var(--lp-primary);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+
+.lp-vision-copy h2 {
+    margin: 1.2rem 0 0;
+    font-size: clamp(1.65rem, 3.2vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.24;
+    text-wrap: pretty;
+}
+
+.lp-vision-rule { display: block; width: 10.6rem; height: 2px; margin-top: 1.8rem; background: var(--lp-primary); }
+.lp-vision-caption { margin: 0.8rem 0 0; color: #aeb1b8; font-size: 0.72rem; line-height: 1.7; }
+
+.lp-mission-list { padding: clamp(0.2rem, 1.5vw, 1.25rem) 0; }
+.lp-mission-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 1.7rem; }
+.lp-mission-heading h2 {
+    margin: 0.65rem 0 0;
+    color: #17191e;
+    font-size: clamp(1.65rem, 3vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1.08;
+}
+
+.lp-mission-list ol { margin: 0; padding: 0; list-style: none; counter-reset: mission; }
+.lp-mission-list li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1.25rem;
+    align-items: start;
+    gap: 0.9rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid #d8d5cf;
+}
+
+.lp-mission-number { padding-top: 0.12rem; color: var(--lp-primary); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.08em; }
+.lp-mission-list li p { margin: 0; color: #45474d; font-size: clamp(0.84rem, 1.2vw, 1rem); line-height: 1.75; }
+.lp-mission-arrow { color: #aaa6a0; font-size: 1rem; transition: color 180ms ease, transform 180ms ease; }
+.lp-mission-list li:hover .lp-mission-arrow { color: var(--lp-primary); transform: translate(2px, -2px); }
+
+@media (max-width: 800px) {
+    .lp-vision-layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .lp-vision-statement { min-height: 22rem; }
+    .lp-vision-index { font-size: 12rem; }
+}
+
+@media (max-width: 480px) {
+    .lp-vision-statement { min-height: 20rem; padding: 1.5rem; }
+    .lp-mission-heading { align-items: flex-start; flex-direction: column; }
+    .lp-mission-list li { grid-template-columns: 2rem minmax(0, 1fr) 1rem; gap: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-mission-arrow { transition: none; }
+}
