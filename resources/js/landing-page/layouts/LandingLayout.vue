@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import {
-    Clock,
-    Mail,
-    MapPin,
-    MessageCircle,
-    Phone,
-} from '@lucide/vue';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from '@lucide/vue';
 import { computed } from 'vue';
 import SchoolCrest from '@/landing-page/components/SchoolCrest.vue';
 import {
@@ -30,7 +24,9 @@ const props = withDefaults(
 const page = usePage();
 const currentUrl = computed(() => page.url.split('?')[0]);
 const { isScrolled } = useLandingNavigation();
-const centeredNavItems = LANDING_NAV_ITEMS.filter((item) => item.href !== '/kontak');
+const centeredNavItems = LANDING_NAV_ITEMS.filter(
+    (item) => item.href !== '/kontak',
+);
 
 const whatsappUrl = computed(() => buildWhatsappUrl(props.settings.whatsapp));
 
@@ -104,7 +100,9 @@ function isActive(href: string): boolean {
 
         <!-- School footer -->
         <footer class="lp-footer">
-            <div class="lp-footer-content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div
+                class="lp-footer-content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+            >
                 <div class="lp-footer-grid">
                     <!-- Column 1: School Identity -->
                     <div class="lp-footer-identity">
@@ -130,16 +128,18 @@ function isActive(href: string): boolean {
                             </div>
                         </div>
 
-                        <p
-                            class="mt-4 text-sm leading-relaxed text-slate-300"
-                        >
+                        <p class="mt-4 text-sm leading-relaxed text-slate-300">
                             {{
                                 settings.footer_description ||
                                 'Sekolah Dasar Negeri yang berkomitmen menghadirkan pendidikan berkualitas dan berkarakter.'
                             }}
                         </p>
 
-                        <div class="lp-footer-socials" role="group" aria-label="Media sosial sekolah">
+                        <div
+                            class="lp-footer-socials"
+                            role="group"
+                            aria-label="Media sosial sekolah"
+                        >
                             <a
                                 v-if="whatsappUrl"
                                 :href="whatsappUrl"
@@ -149,7 +149,11 @@ function isActive(href: string): boolean {
                                 aria-label="WhatsApp"
                                 title="WhatsApp"
                             >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 1.8 17.8L.2 23.7l6-1.6A11.9 11.9 0 0 0 20.5 3.5ZM12 21.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21.1Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.8.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M20.5 3.5A11.9 11.9 0 0 0 1.8 17.8L.2 23.7l6-1.6A11.9 11.9 0 0 0 20.5 3.5ZM12 21.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21.1Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.8.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"
+                                    />
+                                </svg>
                             </a>
                             <a
                                 v-if="settings.facebook_url"
@@ -160,7 +164,11 @@ function isActive(href: string): boolean {
                                 aria-label="Facebook"
                                 title="Facebook"
                             >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.5-4 4.2v2.3H7.7V13h2.7v8h3.1Z" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.5-4 4.2v2.3H7.7V13h2.7v8h3.1Z"
+                                    />
+                                </svg>
                             </a>
                             <a
                                 v-if="settings.youtube_url"
@@ -171,7 +179,11 @@ function isActive(href: string): boolean {
                                 aria-label="YouTube"
                                 title="YouTube"
                             >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" /></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"
+                                    />
+                                </svg>
                             </a>
                         </div>
                     </div>
@@ -240,9 +252,7 @@ function isActive(href: string): boolean {
                                 v-if="settings.email"
                                 class="flex items-center gap-2.5"
                             >
-                                <Mail
-                                    class="h-4 w-4 shrink-0 text-[#E31721]"
-                                />
+                                <Mail class="h-4 w-4 shrink-0 text-[#E31721]" />
                                 <span class="break-all">{{
                                     settings.email
                                 }}</span>
@@ -258,18 +268,24 @@ function isActive(href: string): boolean {
                             </li>
                         </ul>
                     </div>
-
                 </div>
             </div>
 
             <div class="lp-footer-legal">
-                <div class="lp-footer-bottom mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div
+                    class="lp-footer-bottom mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+                >
                     <p>
                         &copy; {{ new Date().getFullYear() }}
                         {{ settings.school_name }}. Seluruh hak cipta
                         dilindungi.
                     </p>
-                    <p>{{ settings.address || 'Desa Jangga Baru, Kec. Batin XXIV, Kab. Batang Hari' }}</p>
+                    <p>
+                        {{
+                            settings.address ||
+                            'Desa Jangga Baru, Kec. Batin XXIV, Kab. Batang Hari'
+                        }}
+                    </p>
                 </div>
             </div>
         </footer>

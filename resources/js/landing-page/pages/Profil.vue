@@ -43,7 +43,9 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                     <div
                         class="rounded-lg border border-slate-200 bg-slate-50 p-5"
                     >
-                        <p class="text-xs font-semibold text-slate-500 uppercase">
+                        <p
+                            class="text-xs font-semibold text-slate-500 uppercase"
+                        >
                             NPSN
                         </p>
                         <p class="mt-1 text-xl font-bold text-slate-900">
@@ -53,7 +55,9 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                     <div
                         class="rounded-lg border border-slate-200 bg-slate-50 p-5"
                     >
-                        <p class="text-xs font-semibold text-slate-500 uppercase">
+                        <p
+                            class="text-xs font-semibold text-slate-500 uppercase"
+                        >
                             Akreditasi
                         </p>
                         <p class="mt-1 text-xl font-bold text-[#E31721]">
@@ -63,7 +67,9 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                     <div
                         class="rounded-lg border border-slate-200 bg-slate-50 p-5"
                     >
-                        <p class="text-xs font-semibold text-slate-500 uppercase">
+                        <p
+                            class="text-xs font-semibold text-slate-500 uppercase"
+                        >
                             Jumlah Siswa
                         </p>
                         <p class="mt-1 text-xl font-bold text-slate-900">
@@ -73,7 +79,9 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                     <div
                         class="rounded-lg border border-slate-200 bg-slate-50 p-5"
                     >
-                        <p class="text-xs font-semibold text-slate-500 uppercase">
+                        <p
+                            class="text-xs font-semibold text-slate-500 uppercase"
+                        >
                             Tenaga Pendidik
                         </p>
                         <p class="mt-1 text-xl font-bold text-slate-900">
@@ -83,7 +91,9 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                     <div
                         class="rounded-lg border border-slate-200 bg-slate-50 p-5"
                     >
-                        <p class="text-xs font-semibold text-slate-500 uppercase">
+                        <p
+                            class="text-xs font-semibold text-slate-500 uppercase"
+                        >
                             Rombongan Belajar
                         </p>
                         <p class="mt-1 text-xl font-bold text-slate-900">
@@ -120,9 +130,7 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                                 v-else
                                 class="flex aspect-[16/10] flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 p-8 text-white"
                             >
-                                <School
-                                    class="mb-3 h-14 w-14 text-[#E31721]"
-                                />
+                                <School class="mb-3 h-14 w-14 text-[#E31721]" />
                                 <p class="text-base font-bold">
                                     {{ settings.school_name }}
                                 </p>

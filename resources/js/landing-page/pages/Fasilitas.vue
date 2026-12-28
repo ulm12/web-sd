@@ -91,9 +91,7 @@ const filteredFacilities = computed(() => {
                                 v-else
                                 class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-white"
                             >
-                                <Building2
-                                    class="h-12 w-12 text-[#E31721]"
-                                />
+                                <Building2 class="h-12 w-12 text-[#E31721]" />
                             </div>
                             <span
                                 class="absolute top-3 right-3 rounded bg-white/95 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm"
