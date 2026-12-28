@@ -1826,3 +1826,91 @@
 @media (prefers-reduced-motion: reduce) {
     .lp-mission-arrow { transition: none; }
 }
+
+/* Header layout for tablet and phone widths. Keep the logo and contact action
+   on the first row, with the full navigation on its own unclipped row. */
+@media (max-width: 1023px) {
+    .lp-header {
+        padding-block: 0.55rem;
+    }
+
+    .lp-header-inner {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 0.15rem 1rem;
+    }
+
+    .lp-header-brand {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .lp-header-contact {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 2.7rem;
+        padding: 0.6rem 0.9rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.07em;
+        white-space: nowrap;
+    }
+
+    .lp-header-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        justify-content: center;
+        gap: clamp(0.75rem, 3vw, 1.7rem);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .lp-header-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .lp-header-link {
+        min-height: 2.35rem;
+        flex: 0 0 auto;
+        padding: 0.55rem 0 0.62rem;
+        font-size: clamp(0.58rem, 1.5vw, 0.68rem);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .lp-header-inner {
+        column-gap: 0.5rem;
+    }
+
+    .lp-header-contact {
+        width: 2.7rem;
+        justify-self: end;
+        padding: 0;
+    }
+
+    .lp-header-contact span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+
+    .lp-header-nav {
+        justify-content: space-between;
+        gap: 0.4rem;
+    }
+
+    .lp-header-link {
+        font-size: 0.56rem;
+        letter-spacing: 0.035em;
+    }
+}

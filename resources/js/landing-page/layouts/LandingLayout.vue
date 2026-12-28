@@ -71,6 +71,7 @@ function isActive(href: string): boolean {
                     </nav>
                     <Link
                         href="/kontak"
+                        aria-label="Kontak Kami"
                         :class="[
                             'lp-header-contact',
                             isActive('/kontak') ? 'is-active' : '',
