@@ -93,7 +93,8 @@ defineProps<{
                 class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
             >
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted-foreground uppercase"
+                    <span
+                        class="text-xs font-semibold text-muted-foreground uppercase"
                         >Total Prestasi</span
                     >
                     <Award class="h-5 w-5 text-[#E31721]" />
@@ -106,7 +107,8 @@ defineProps<{
                 class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
             >
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted-foreground uppercase"
+                    <span
+                        class="text-xs font-semibold text-muted-foreground uppercase"
                         >Total Fasilitas</span
                     >
                     <Building2 class="h-5 w-5 text-[#E31721]" />
@@ -119,7 +121,8 @@ defineProps<{
                 class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
             >
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted-foreground uppercase"
+                    <span
+                        class="text-xs font-semibold text-muted-foreground uppercase"
                         >Total Berita</span
                     >
                     <Newspaper class="h-5 w-5 text-[#E31721]" />
@@ -132,7 +135,8 @@ defineProps<{
                 class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
             >
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted-foreground uppercase"
+                    <span
+                        class="text-xs font-semibold text-muted-foreground uppercase"
                         >Pesan Belum Dibaca</span
                     >
                     <Mail class="h-5 w-5 text-[#E31721]" />

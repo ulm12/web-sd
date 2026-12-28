@@ -9,7 +9,10 @@ defineOptions({
     layout: {
         breadcrumbs: [
             { title: 'Dashboard', href: dashboard() },
-            { title: 'Pengaturan Beranda, Profil & Peta', href: '/dashboard/landing-settings' },
+            {
+                title: 'Pengaturan Beranda, Profil & Peta',
+                href: '/dashboard/landing-settings',
+            },
         ],
     },
 });
@@ -102,7 +105,9 @@ function submit() {
     <Head title="Pengaturan Landing Page" />
 
     <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-4 md:p-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <h1 class="text-2xl font-bold">
                     Pengaturan Landing Page & Profil
@@ -119,7 +124,9 @@ function submit() {
                 @click="submit"
             >
                 <Save class="h-4 w-4" />
-                <span>{{ form.processing ? 'Menyimpan...' : 'Simpan Semua Perubahan' }}</span>
+                <span>{{
+                    form.processing ? 'Menyimpan...' : 'Simpan Semua Perubahan'
+                }}</span>
             </button>
         </div>
 
@@ -178,7 +185,9 @@ function submit() {
                     <h2 class="text-base font-bold">Identitas & Hero Utama</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label class="text-xs font-semibold uppercase">Nama Sekolah</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Nama Sekolah</label
+                            >
                             <input
                                 v-model="form.school_name"
                                 type="text"
@@ -186,7 +195,9 @@ function submit() {
                             />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Tagline Sekolah</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Tagline Sekolah</label
+                            >
                             <input
                                 v-model="form.tagline"
                                 type="text"
@@ -194,7 +205,9 @@ function submit() {
                             />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Subjudul Hero (Atas)</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Subjudul Hero (Atas)</label
+                            >
                             <input
                                 v-model="form.hero_subtitle"
                                 type="text"
@@ -202,7 +215,9 @@ function submit() {
                             />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Judul Besar Hero</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Judul Besar Hero</label
+                            >
                             <input
                                 v-model="form.hero_title"
                                 type="text"
@@ -210,7 +225,9 @@ function submit() {
                             />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Teks Tombol CTA</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Teks Tombol CTA</label
+                            >
                             <input
                                 v-model="form.hero_cta_text"
                                 type="text"
@@ -218,7 +235,9 @@ function submit() {
                             />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Link Tombol CTA</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Link Tombol CTA</label
+                            >
                             <input
                                 v-model="form.hero_cta_link"
                                 type="text"
@@ -230,9 +249,18 @@ function submit() {
                     <!-- Logo & Hero Image Upload -->
                     <div class="mt-6 grid gap-6 sm:grid-cols-2">
                         <div class="rounded-lg border border-border p-4">
-                            <label class="text-xs font-semibold uppercase">Logo / Lambang Sekolah</label>
-                            <div v-if="settings.logo_url && !form.remove_logo" class="mt-3 flex items-center gap-3">
-                                <img :src="settings.logo_url" alt="Logo" class="h-14 w-14 rounded border object-contain p-1" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Logo / Lambang Sekolah</label
+                            >
+                            <div
+                                v-if="settings.logo_url && !form.remove_logo"
+                                class="mt-3 flex items-center gap-3"
+                            >
+                                <img
+                                    :src="settings.logo_url"
+                                    alt="Logo"
+                                    class="h-14 w-14 rounded border object-contain p-1"
+                                />
                                 <button
                                     type="button"
                                     class="inline-flex items-center gap-1 text-xs font-semibold text-[#E31721] hover:underline"
@@ -241,17 +269,46 @@ function submit() {
                                     <Trash2 class="h-3.5 w-3.5" /> Hapus Logo
                                 </button>
                             </div>
-                            <label class="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted">
+                            <label
+                                class="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted"
+                            >
                                 <ImagePlus class="h-4 w-4 text-[#E31721]" />
-                                <span>{{ form.logo ? form.logo.name : 'Pilih File Logo (PNG/JPG)' }}</span>
-                                <input type="file" accept="image/*" class="hidden" @change="handleFileChange($event, 'logo', 'remove_logo')" />
+                                <span>{{
+                                    form.logo
+                                        ? form.logo.name
+                                        : 'Pilih File Logo (PNG/JPG)'
+                                }}</span>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    @change="
+                                        handleFileChange(
+                                            $event,
+                                            'logo',
+                                            'remove_logo',
+                                        )
+                                    "
+                                />
                             </label>
                         </div>
 
                         <div class="rounded-lg border border-border p-4">
-                            <label class="text-xs font-semibold uppercase">Foto Latar Hero Beranda</label>
-                            <div v-if="settings.hero_image_url && !form.remove_hero_image" class="mt-3 flex items-center gap-3">
-                                <img :src="settings.hero_image_url" alt="Hero" class="h-14 w-24 rounded border object-cover" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Foto Latar Hero Beranda</label
+                            >
+                            <div
+                                v-if="
+                                    settings.hero_image_url &&
+                                    !form.remove_hero_image
+                                "
+                                class="mt-3 flex items-center gap-3"
+                            >
+                                <img
+                                    :src="settings.hero_image_url"
+                                    alt="Hero"
+                                    class="h-14 w-24 rounded border object-cover"
+                                />
                                 <button
                                     type="button"
                                     class="inline-flex items-center gap-1 text-xs font-semibold text-[#E31721] hover:underline"
@@ -260,10 +317,27 @@ function submit() {
                                     <Trash2 class="h-3.5 w-3.5" /> Hapus Foto
                                 </button>
                             </div>
-                            <label class="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted">
+                            <label
+                                class="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted"
+                            >
                                 <ImagePlus class="h-4 w-4 text-[#E31721]" />
-                                <span>{{ form.hero_image ? form.hero_image.name : 'Pilih Foto Hero (JPG/PNG)' }}</span>
-                                <input type="file" accept="image/*" class="hidden" @change="handleFileChange($event, 'hero_image', 'remove_hero_image')" />
+                                <span>{{
+                                    form.hero_image
+                                        ? form.hero_image.name
+                                        : 'Pilih Foto Hero (JPG/PNG)'
+                                }}</span>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    @change="
+                                        handleFileChange(
+                                            $event,
+                                            'hero_image',
+                                            'remove_hero_image',
+                                        )
+                                    "
+                                />
                             </label>
                         </div>
                     </div>
@@ -273,7 +347,8 @@ function submit() {
                 <div class="rounded-xl border border-border bg-card p-6">
                     <h2 class="text-base font-bold">4 Pilar Bawah Hero</h2>
                     <p class="mt-1 text-xs text-muted-foreground">
-                        Tampil di bagian bawah hero beranda (mengikuti referensi 4 kolom).
+                        Tampil di bagian bawah hero beranda (mengikuti referensi
+                        4 kolom).
                     </p>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div
@@ -281,13 +356,18 @@ function submit() {
                             :key="idx"
                             class="rounded-lg border border-border p-4"
                         >
-                            <label class="text-xs font-semibold uppercase">Judul Pilar {{ idx + 1 }}</label>
+                            <label class="text-xs font-semibold uppercase"
+                                >Judul Pilar {{ idx + 1 }}</label
+                            >
                             <input
                                 v-model="pillar.title"
                                 type="text"
                                 class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                             />
-                            <label class="mt-3 block text-xs font-semibold uppercase">Deskripsi</label>
+                            <label
+                                class="mt-3 block text-xs font-semibold uppercase"
+                                >Deskripsi</label
+                            >
                             <textarea
                                 v-model="pillar.description"
                                 rows="2"
@@ -304,80 +384,222 @@ function submit() {
                     <h2 class="text-base font-bold">Sambutan Kepala Sekolah</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label class="text-xs font-semibold uppercase">Nama Kepala Sekolah</label>
-                            <input v-model="form.principal_name" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Nama Kepala Sekolah</label
+                            >
+                            <input
+                                v-model="form.principal_name"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Jabatan</label>
-                            <input v-model="form.principal_title" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Jabatan</label
+                            >
+                            <input
+                                v-model="form.principal_title"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="text-xs font-semibold uppercase">Isi Sambutan</label>
-                            <textarea v-model="form.principal_message" rows="4" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Isi Sambutan</label
+                            >
+                            <textarea
+                                v-model="form.principal_message"
+                                rows="4"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div class="rounded-lg border border-border p-4">
-                            <label class="text-xs font-semibold uppercase">Foto Kepala Sekolah</label>
-                            <div v-if="settings.principal_photo_url && !form.remove_principal_photo" class="mt-2 flex items-center gap-3">
-                                <img :src="settings.principal_photo_url" alt="Kepala Sekolah" class="h-14 w-14 rounded object-cover" />
-                                <button type="button" class="text-xs font-semibold text-[#E31721]" @click="form.remove_principal_photo = true">Hapus</button>
+                            <label class="text-xs font-semibold uppercase"
+                                >Foto Kepala Sekolah</label
+                            >
+                            <div
+                                v-if="
+                                    settings.principal_photo_url &&
+                                    !form.remove_principal_photo
+                                "
+                                class="mt-2 flex items-center gap-3"
+                            >
+                                <img
+                                    :src="settings.principal_photo_url"
+                                    alt="Kepala Sekolah"
+                                    class="h-14 w-14 rounded object-cover"
+                                />
+                                <button
+                                    type="button"
+                                    class="text-xs font-semibold text-[#E31721]"
+                                    @click="form.remove_principal_photo = true"
+                                >
+                                    Hapus
+                                </button>
                             </div>
-                            <label class="mt-2 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs">
+                            <label
+                                class="mt-2 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs"
+                            >
                                 <ImagePlus class="h-4 w-4 text-[#E31721]" />
-                                <span>{{ form.principal_photo ? form.principal_photo.name : 'Upload Foto Kepala Sekolah' }}</span>
-                                <input type="file" accept="image/*" class="hidden" @change="handleFileChange($event, 'principal_photo', 'remove_principal_photo')" />
+                                <span>{{
+                                    form.principal_photo
+                                        ? form.principal_photo.name
+                                        : 'Upload Foto Kepala Sekolah'
+                                }}</span>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    @change="
+                                        handleFileChange(
+                                            $event,
+                                            'principal_photo',
+                                            'remove_principal_photo',
+                                        )
+                                    "
+                                />
                             </label>
                         </div>
                         <div class="rounded-lg border border-border p-4">
-                            <label class="text-xs font-semibold uppercase">Foto Gedung / Profil Sekolah</label>
-                            <div v-if="settings.profile_image_url && !form.remove_profile_image" class="mt-2 flex items-center gap-3">
-                                <img :src="settings.profile_image_url" alt="Profil" class="h-14 w-20 rounded object-cover" />
-                                <button type="button" class="text-xs font-semibold text-[#E31721]" @click="form.remove_profile_image = true">Hapus</button>
+                            <label class="text-xs font-semibold uppercase"
+                                >Foto Gedung / Profil Sekolah</label
+                            >
+                            <div
+                                v-if="
+                                    settings.profile_image_url &&
+                                    !form.remove_profile_image
+                                "
+                                class="mt-2 flex items-center gap-3"
+                            >
+                                <img
+                                    :src="settings.profile_image_url"
+                                    alt="Profil"
+                                    class="h-14 w-20 rounded object-cover"
+                                />
+                                <button
+                                    type="button"
+                                    class="text-xs font-semibold text-[#E31721]"
+                                    @click="form.remove_profile_image = true"
+                                >
+                                    Hapus
+                                </button>
                             </div>
-                            <label class="mt-2 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs">
+                            <label
+                                class="mt-2 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs"
+                            >
                                 <ImagePlus class="h-4 w-4 text-[#E31721]" />
-                                <span>{{ form.profile_image ? form.profile_image.name : 'Upload Foto Profil Sekolah' }}</span>
-                                <input type="file" accept="image/*" class="hidden" @change="handleFileChange($event, 'profile_image', 'remove_profile_image')" />
+                                <span>{{
+                                    form.profile_image
+                                        ? form.profile_image.name
+                                        : 'Upload Foto Profil Sekolah'
+                                }}</span>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    @change="
+                                        handleFileChange(
+                                            $event,
+                                            'profile_image',
+                                            'remove_profile_image',
+                                        )
+                                    "
+                                />
                             </label>
                         </div>
                     </div>
                 </div>
 
                 <div class="rounded-xl border border-border bg-card p-6">
-                    <h2 class="text-base font-bold">Statistik, Sejarah, Visi & Misi</h2>
+                    <h2 class="text-base font-bold">
+                        Statistik, Sejarah, Visi & Misi
+                    </h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-5">
                         <div>
-                            <label class="text-xs font-semibold uppercase">NPSN</label>
-                            <input v-model="form.npsn" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >NPSN</label
+                            >
+                            <input
+                                v-model="form.npsn"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Akreditasi</label>
-                            <input v-model="form.accreditation" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Akreditasi</label
+                            >
+                            <input
+                                v-model="form.accreditation"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Jml Siswa</label>
-                            <input v-model.number="form.student_count" type="number" min="0" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Jml Siswa</label
+                            >
+                            <input
+                                v-model.number="form.student_count"
+                                type="number"
+                                min="0"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Jml Guru</label>
-                            <input v-model.number="form.teacher_count" type="number" min="0" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Jml Guru</label
+                            >
+                            <input
+                                v-model.number="form.teacher_count"
+                                type="number"
+                                min="0"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Jml Rombel</label>
-                            <input v-model.number="form.study_group_count" type="number" min="0" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Jml Rombel</label
+                            >
+                            <input
+                                v-model.number="form.study_group_count"
+                                type="number"
+                                min="0"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                     </div>
                     <div class="mt-4 space-y-4">
                         <div>
-                            <label class="text-xs font-semibold uppercase">Sejarah Sekolah</label>
-                            <textarea v-model="form.history" rows="4" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Sejarah Sekolah</label
+                            >
+                            <textarea
+                                v-model="form.history"
+                                rows="4"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Visi</label>
-                            <textarea v-model="form.vision" rows="2" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Visi</label
+                            >
+                            <textarea
+                                v-model="form.vision"
+                                rows="2"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Misi (Pisahkan tiap poin dengan baris baru)</label>
-                            <textarea v-model="form.mission" rows="5" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Misi (Pisahkan tiap poin dengan baris
+                                baru)</label
+                            >
+                            <textarea
+                                v-model="form.mission"
+                                rows="5"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                     </div>
                 </div>
@@ -386,49 +608,120 @@ function submit() {
             <!-- TAB 3: KONTAK & PETA FOOTER -->
             <div v-show="activeTab === 'kontak'" class="space-y-6">
                 <div class="rounded-xl border border-border bg-card p-6">
-                    <h2 class="text-base font-bold">Kontak, Media Sosial & Peta Lokasi Footer</h2>
+                    <h2 class="text-base font-bold">
+                        Kontak, Media Sosial & Peta Lokasi Footer
+                    </h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div class="sm:col-span-2">
-                            <label class="text-xs font-semibold uppercase">Alamat Lengkap</label>
-                            <textarea v-model="form.address" rows="2" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Alamat Lengkap</label
+                            >
+                            <textarea
+                                v-model="form.address"
+                                rows="2"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Telepon</label>
-                            <input v-model="form.phone" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Telepon</label
+                            >
+                            <input
+                                v-model="form.phone"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">WhatsApp (format 628xxx)</label>
-                            <input v-model="form.whatsapp" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >WhatsApp (format 628xxx)</label
+                            >
+                            <input
+                                v-model="form.whatsapp"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Email Sekolah</label>
-                            <input v-model="form.email" type="email" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Email Sekolah</label
+                            >
+                            <input
+                                v-model="form.email"
+                                type="email"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">Jam Operasional</label>
-                            <input v-model="form.operating_hours" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Jam Operasional</label
+                            >
+                            <input
+                                v-model="form.operating_hours"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">URL Facebook</label>
-                            <input v-model="form.facebook_url" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >URL Facebook</label
+                            >
+                            <input
+                                v-model="form.facebook_url"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">URL Instagram</label>
-                            <input v-model="form.instagram_url" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >URL Instagram</label
+                            >
+                            <input
+                                v-model="form.instagram_url"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div>
-                            <label class="text-xs font-semibold uppercase">URL YouTube</label>
-                            <input v-model="form.youtube_url" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >URL YouTube</label
+                            >
+                            <input
+                                v-model="form.youtube_url"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="text-xs font-semibold uppercase">Deskripsi Singkat Footer</label>
-                            <textarea v-model="form.footer_description" rows="2" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                            <label class="text-xs font-semibold uppercase"
+                                >Deskripsi Singkat Footer</label
+                            >
+                            <textarea
+                                v-model="form.footer_description"
+                                rows="2"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="text-xs font-semibold uppercase">URL Embed Peta Lokasi (Google Maps / OpenStreetMap Embed URL)</label>
-                            <input v-model="form.map_embed_url" type="text" class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" />
-                            <div v-if="form.map_embed_url" class="mt-3 overflow-hidden rounded-lg border border-border">
-                                <iframe :src="form.map_embed_url" class="h-56 w-full border-0" loading="lazy" title="Preview Peta Lokasi" />
+                            <label class="text-xs font-semibold uppercase"
+                                >URL Embed Peta Lokasi (Google Maps /
+                                OpenStreetMap Embed URL)</label
+                            >
+                            <input
+                                v-model="form.map_embed_url"
+                                type="text"
+                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            />
+                            <div
+                                v-if="form.map_embed_url"
+                                class="mt-3 overflow-hidden rounded-lg border border-border"
+                            >
+                                <iframe
+                                    :src="form.map_embed_url"
+                                    class="h-56 w-full border-0"
+                                    loading="lazy"
+                                    title="Preview Peta Lokasi"
+                                />
                             </div>
                         </div>
                     </div>

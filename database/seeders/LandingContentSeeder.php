@@ -21,8 +21,6 @@ class LandingContentSeeder extends Seeder
                 'hero_title' => 'Mewujudkan Generasi Cerdas & Berkarakter',
                 'hero_cta_text' => 'SELENGKAPNYA',
                 'hero_cta_link' => '/profil',
-            ],
-            [
                 'principal_name' => 'Asep Suriana, S.Pd.',
                 'principal_title' => 'Kepala Sekolah SDN 138/1 Jangga Baru',
                 'principal_message' => "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSelamat datang di portal resmi SDN 138/1 Jangga Baru. Kami berkomitmen menghadirkan pendidikan dasar yang berkualitas, ramah anak, serta memadukan kecakapan akademik dengan pembentukan akhlak mulia. Bersama orang tua dan masyarakat, kami terus berinovasi agar setiap peserta didik tumbuh menjadi pribadi yang percaya diri, berprestasi, dan siap menghadapi masa depan.",
