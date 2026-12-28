@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Models\ContactMessage;
 use App\Models\Facility;
+use App\Models\HomeSetting;
 use App\Models\News;
-use App\Models\SchoolSetting;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -22,7 +22,7 @@ class DashboardController extends Controller
                 'news' => News::count(),
                 'unreadMessages' => ContactMessage::where('is_read', false)->count(),
             ],
-            'schoolName' => SchoolSetting::current()->school_name,
+            'schoolName' => HomeSetting::current()->school_name,
             'recentNews' => News::query()
                 ->orderByDesc('published_at')
                 ->orderByDesc('id')

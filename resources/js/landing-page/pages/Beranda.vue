@@ -63,6 +63,14 @@ const { activePillarIndex, selectPillar } = useHeroPillarRotation(
 );
 
 const heroSlides = computed(() => {
+    const managedImages = props.settings.hero_images.map(
+        (image) => image.image_url,
+    );
+
+    if (managedImages.length > 0) {
+        return [...new Set(managedImages)];
+    }
+
     const images = [
         props.settings.hero_image_url,
         ...props.facilities.map((item) => item.image_url),
@@ -155,25 +163,6 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                         :aria-pressed="activeSlideIndex === index"
                         @click="selectSlide(index)"
                     />
-                    <span>{{
-                        String(activeSlideIndex + 1).padStart(2, '0')
-                    }}</span>
-                    <span class="lp-hero-pagination-divider">/</span>
-                    <span>{{
-                        String(heroSlides.length).padStart(2, '0')
-                    }}</span>
-                    <button
-                        type="button"
-                        class="lp-hero-play-toggle"
-                        :aria-label="
-                            isPlaying ? 'Jeda slider foto' : 'Putar slider foto'
-                        "
-                        :aria-pressed="isPlaying"
-                        @click="isPlaying ? stop() : start()"
-                    >
-                        <Pause v-if="isPlaying" class="h-3 w-3" />
-                        <Play v-else class="h-3 w-3" />
-                    </button>
                 </div>
             </div>
         </section>
@@ -345,13 +334,8 @@ const handleHeroKeydown = (event: KeyboardEvent) => {
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <div class="flex items-center gap-2">
-                                <span class="lp-badge-red">{{
-                                    item.category
-                                }}</span>
-                                <span
-                                    class="text-xs font-medium text-slate-500"
-                                >
-                                    {{ item.level }}
+                                <span class="lp-badge-red">
+                                    {{ item.category }}
                                 </span>
                             </div>
                             <h3

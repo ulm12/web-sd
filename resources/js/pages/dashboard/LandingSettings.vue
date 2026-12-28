@@ -3,6 +3,7 @@ import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, ImagePlus, Save, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { SchoolSettingsData } from '@/landing-page/js/landing';
+import { update as updateLandingSettings } from '@/actions/App/Http/Controllers/Dashboard/SchoolSettingController';
 import { dashboard } from '@/routes';
 
 defineOptions({
@@ -28,13 +29,6 @@ const flashSuccess = computed(
 
 const activeTab = ref<'hero' | 'profil' | 'kontak'>('hero');
 
-const defaultPillars = [
-    { title: 'AKADEMIK', description: '' },
-    { title: 'PRESTASI', description: '' },
-    { title: 'FASILITAS', description: '' },
-    { title: 'KARAKTER', description: '' },
-];
-
 const form = useForm({
     school_name: props.settings.school_name ?? 'SDN 138/1 Jangga Baru',
     tagline: props.settings.tagline ?? '',
@@ -42,10 +36,6 @@ const form = useForm({
     hero_title: props.settings.hero_title ?? '',
     hero_cta_text: props.settings.hero_cta_text ?? 'SELENGKAPNYA',
     hero_cta_link: props.settings.hero_cta_link ?? '/profil',
-    hero_pillars:
-        props.settings.hero_pillars && props.settings.hero_pillars.length === 4
-            ? props.settings.hero_pillars.map((p) => ({ ...p }))
-            : defaultPillars,
     principal_name: props.settings.principal_name ?? '',
     principal_title: props.settings.principal_title ?? '',
     principal_message: props.settings.principal_message ?? '',
@@ -68,21 +58,28 @@ const form = useForm({
     youtube_url: props.settings.youtube_url ?? '',
     footer_description: props.settings.footer_description ?? '',
     logo: null as File | null,
-    hero_image: null as File | null,
+    hero_image_files: [] as File[],
+    remove_hero_images: [] as number[],
     principal_photo: null as File | null,
     profile_image: null as File | null,
     remove_logo: false,
-    remove_hero_image: false,
     remove_principal_photo: false,
     remove_profile_image: false,
 });
 
+const heroImageError = computed(
+    () =>
+        form.errors.hero_image_files ??
+        Object.entries(form.errors).find(([field]) =>
+            field.startsWith('hero_image_files.'),
+        )?.[1],
+);
+
 function handleFileChange(
     event: Event,
-    field: 'logo' | 'hero_image' | 'principal_photo' | 'profile_image',
+    field: 'logo' | 'principal_photo' | 'profile_image',
     removeField:
         | 'remove_logo'
-        | 'remove_hero_image'
         | 'remove_principal_photo'
         | 'remove_profile_image',
 ) {
@@ -93,8 +90,33 @@ function handleFileChange(
     }
 }
 
+function handleHeroImagesChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files) {
+        form.hero_image_files = [
+            ...form.hero_image_files,
+            ...Array.from(input.files),
+        ];
+    }
+
+    input.value = '';
+}
+
+function removePendingHeroImage(index: number) {
+    form.hero_image_files = form.hero_image_files.filter(
+        (_, fileIndex) => fileIndex !== index,
+    );
+}
+
+function toggleHeroImageRemoval(imageId: number) {
+    form.remove_hero_images = form.remove_hero_images.includes(imageId)
+        ? form.remove_hero_images.filter((id) => id !== imageId)
+        : [...form.remove_hero_images, imageId];
+}
+
 function submit() {
-    form.post('/dashboard/landing-settings', {
+    form.post(updateLandingSettings.url(), {
         forceFormData: true,
         preserveScroll: true,
     });
@@ -294,85 +316,104 @@ function submit() {
                         </div>
 
                         <div class="rounded-lg border border-border p-4">
-                            <label class="text-xs font-semibold uppercase"
-                                >Foto Latar Hero Beranda</label
-                            >
                             <div
-                                v-if="
-                                    settings.hero_image_url &&
-                                    !form.remove_hero_image
-                                "
-                                class="mt-3 flex items-center gap-3"
+                                class="flex flex-wrap items-start justify-between gap-3"
                             >
-                                <img
-                                    :src="settings.hero_image_url"
-                                    alt="Hero"
-                                    class="h-14 w-24 rounded border object-cover"
-                                />
-                                <button
-                                    type="button"
-                                    class="inline-flex items-center gap-1 text-xs font-semibold text-[#E31721] hover:underline"
-                                    @click="form.remove_hero_image = true"
+                                <div>
+                                    <h3 class="text-xs font-semibold uppercase">
+                                        Foto Latar Hero Beranda
+                                    </h3>
+                                    <p
+                                        class="mt-1 text-xs text-muted-foreground"
+                                    >
+                                        Tambahkan satu atau beberapa foto untuk
+                                        slider hero.
+                                    </p>
+                                </div>
+                                <label
+                                    class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted"
                                 >
-                                    <Trash2 class="h-3.5 w-3.5" /> Hapus Foto
-                                </button>
+                                    <ImagePlus class="h-4 w-4 text-[#E31721]" />
+                                    <span>Tambah Foto</span>
+                                    <input
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        multiple
+                                        class="hidden"
+                                        @change="handleHeroImagesChange"
+                                    />
+                                </label>
                             </div>
-                            <label
-                                class="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input px-3 py-2 text-xs font-medium hover:bg-muted"
-                            >
-                                <ImagePlus class="h-4 w-4 text-[#E31721]" />
-                                <span>{{
-                                    form.hero_image
-                                        ? form.hero_image.name
-                                        : 'Pilih Foto Hero (JPG/PNG)'
-                                }}</span>
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    class="hidden"
-                                    @change="
-                                        handleFileChange(
-                                            $event,
-                                            'hero_image',
-                                            'remove_hero_image',
-                                        )
-                                    "
-                                />
-                            </label>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- 4 Pilar Hero -->
-                <div class="rounded-xl border border-border bg-card p-6">
-                    <h2 class="text-base font-bold">4 Pilar Bawah Hero</h2>
-                    <p class="mt-1 text-xs text-muted-foreground">
-                        Tampil di bagian bawah hero beranda (mengikuti referensi
-                        4 kolom).
-                    </p>
-                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                        <div
-                            v-for="(pillar, idx) in form.hero_pillars"
-                            :key="idx"
-                            class="rounded-lg border border-border p-4"
-                        >
-                            <label class="text-xs font-semibold uppercase"
-                                >Judul Pilar {{ idx + 1 }}</label
+                            <div
+                                v-if="settings.hero_images.length"
+                                class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3"
                             >
-                            <input
-                                v-model="pillar.title"
-                                type="text"
-                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                            />
-                            <label
-                                class="mt-3 block text-xs font-semibold uppercase"
-                                >Deskripsi</label
+                                <div
+                                    v-for="image in settings.hero_images"
+                                    :key="image.id"
+                                    class="overflow-hidden rounded-lg border border-border"
+                                    :class="{
+                                        'opacity-50':
+                                            form.remove_hero_images.includes(
+                                                image.id,
+                                            ),
+                                    }"
+                                >
+                                    <img
+                                        :src="image.image_url"
+                                        alt="Foto latar hero"
+                                        class="aspect-video w-full object-cover"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="w-full px-3 py-2 text-xs font-semibold text-[#E31721] hover:bg-muted"
+                                        @click="
+                                            toggleHeroImageRemoval(image.id)
+                                        "
+                                    >
+                                        {{
+                                            form.remove_hero_images.includes(
+                                                image.id,
+                                            )
+                                                ? 'Batalkan hapus'
+                                                : 'Hapus foto'
+                                        }}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                v-if="form.hero_image_files.length"
+                                class="mt-3 space-y-2"
                             >
-                            <textarea
-                                v-model="pillar.description"
-                                rows="2"
-                                class="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                            />
+                                <div
+                                    v-for="(
+                                        file, index
+                                    ) in form.hero_image_files"
+                                    :key="`${file.name}-${index}`"
+                                    class="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2 text-xs"
+                                >
+                                    <span class="truncate">{{
+                                        file.name
+                                    }}</span>
+                                    <button
+                                        type="button"
+                                        class="shrink-0 font-semibold text-[#E31721]"
+                                        :aria-label="`Hapus ${file.name} dari daftar unggahan`"
+                                        @click="removePendingHeroImage(index)"
+                                    >
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p
+                                v-if="heroImageError"
+                                class="mt-2 text-xs text-destructive"
+                            >
+                                {{ heroImageError }}
+                            </p>
                         </div>
                     </div>
                 </div>

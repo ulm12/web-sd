@@ -6,7 +6,7 @@ use App\Models\Achievement;
 use App\Models\ContactMessage;
 use App\Models\Facility;
 use App\Models\News;
-use App\Models\SchoolSetting;
+use App\Support\LandingSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -17,7 +17,7 @@ class LandingController extends Controller
     public function beranda(): Response
     {
         return Inertia::render('landing-page/Beranda', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
             'achievements' => Achievement::query()
                 ->orderByDesc('is_featured')
                 ->orderBy('sort_order')
@@ -41,14 +41,14 @@ class LandingController extends Controller
     public function profil(): Response
     {
         return Inertia::render('landing-page/Profil', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
         ]);
     }
 
     public function prestasi(): Response
     {
         return Inertia::render('landing-page/Prestasi', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
             'achievements' => Achievement::query()
                 ->orderBy('sort_order')
                 ->orderByDesc('year')
@@ -60,7 +60,7 @@ class LandingController extends Controller
     public function fasilitas(): Response
     {
         return Inertia::render('landing-page/Fasilitas', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
             'facilities' => Facility::query()
                 ->orderBy('sort_order')
                 ->orderByDesc('id')
@@ -71,7 +71,7 @@ class LandingController extends Controller
     public function berita(): Response
     {
         return Inertia::render('landing-page/Berita', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
             'news' => News::query()
                 ->where('is_published', true)
                 ->orderByDesc('published_at')
@@ -85,7 +85,7 @@ class LandingController extends Controller
         abort_unless($news->is_published, 404);
 
         return Inertia::render('landing-page/BeritaDetail', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
             'article' => $news,
             'relatedNews' => News::query()
                 ->where('is_published', true)
@@ -99,7 +99,7 @@ class LandingController extends Controller
     public function kontak(): Response
     {
         return Inertia::render('landing-page/Kontak', [
-            'settings' => SchoolSetting::current(),
+            'settings' => LandingSettings::current(),
         ]);
     }
 

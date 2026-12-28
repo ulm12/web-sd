@@ -5,8 +5,12 @@ export interface HeroPillar {
     description: string;
 }
 
-export interface SchoolSettingsData {
+export interface HeroImage {
     id: number;
+    image_url: string;
+}
+
+export interface SchoolSettingsData {
     school_name: string;
     tagline: string | null;
     logo_url: string | null;
@@ -15,6 +19,7 @@ export interface SchoolSettingsData {
     hero_cta_text: string;
     hero_cta_link: string;
     hero_image_url: string | null;
+    hero_images: HeroImage[];
     hero_pillars: HeroPillar[] | null;
     principal_name: string;
     principal_title: string;
