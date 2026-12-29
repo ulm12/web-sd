@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     Award,
     Building2,
@@ -8,6 +8,7 @@ import {
     Mail,
     Newspaper,
     Settings2,
+    UserRoundCheck,
 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
@@ -57,6 +58,14 @@ const mainNavItems: NavItem[] = [
         icon: Mail,
     },
 ];
+
+if (usePage().props.auth.user.is_admin) {
+    mainNavItems.push({
+        title: 'Persetujuan Akun',
+        href: '/dashboard/persetujuan-akun',
+        icon: UserRoundCheck,
+    });
+}
 
 const footerNavItems: NavItem[] = [
     {

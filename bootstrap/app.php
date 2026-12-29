@@ -2,6 +2,8 @@
 
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureAccountApproved;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'admin' => EnsureAdmin::class,
+            'approved' => EnsureAccountApproved::class,
+        ]);
         // Railway terminates HTTPS at its edge and forwards plain HTTP to the app.
         $middleware->trustProxies(at: '*');
 

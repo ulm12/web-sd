@@ -5,6 +5,7 @@ use App\Http\Controllers\Dashboard\ContactMessageController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\FacilityController;
 use App\Http\Controllers\Dashboard\NewsController;
+use App\Http\Controllers\Dashboard\UserApprovalController;
 use App\Http\Controllers\Dashboard\SchoolSettingController;
 use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
@@ -19,8 +20,15 @@ Route::get('/berita/{news:slug}', [LandingController::class, 'beritaDetail'])->n
 Route::get('/kontak', [LandingController::class, 'kontak'])->name('landing.kontak');
 Route::post('/kontak', [LandingController::class, 'kirimPesan'])->name('landing.kontak.send');
 
+Route::middleware('auth')->get('/approval-menunggu', fn () => \Inertia\Inertia::render('auth/PendingApproval'))
+    ->name('approval.pending');
 // Admin Dashboard CMS
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'approved'])->group(function () {
+    Route::middleware('admin')->group(function () {
+        Route::get('dashboard/persetujuan-akun', [UserApprovalController::class, 'index'])->name('dashboard.user-approvals.index');
+        Route::patch('dashboard/persetujuan-akun/{user}/approve', [UserApprovalController::class, 'approve'])->name('dashboard.user-approvals.approve');
+    });
+
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('dashboard/landing-settings', [SchoolSettingController::class, 'edit'])->name('dashboard.settings.edit');

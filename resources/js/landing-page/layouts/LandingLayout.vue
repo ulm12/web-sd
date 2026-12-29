@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from '@lucide/vue';
+import {
+    Clock,
+    Mail,
+    MapPin,
+    Menu,
+    MessageCircle,
+    Phone,
+    X,
+} from '@lucide/vue';
 import { computed } from 'vue';
 import SchoolCrest from '@/landing-page/components/SchoolCrest.vue';
 import {
@@ -23,7 +31,8 @@ const props = withDefaults(
 
 const page = usePage();
 const currentUrl = computed(() => page.url.split('?')[0]);
-const { isScrolled } = useLandingNavigation();
+const { isScrolled, isDrawerOpen, openDrawer, closeDrawer } =
+    useLandingNavigation();
 const centeredNavItems = LANDING_NAV_ITEMS.filter(
     (item) => item.href !== '/kontak',
 );
@@ -80,9 +89,79 @@ function isActive(href: string): boolean {
                         <Phone class="h-4 w-4" aria-hidden="true" />
                         <span>Kontak Kami</span>
                     </Link>
+                    <button
+                        type="button"
+                        class="lp-header-menu-toggle"
+                        aria-label="Buka menu navigasi"
+                        aria-controls="lp-mobile-navigation"
+                        :aria-expanded="isDrawerOpen"
+                        @click="openDrawer"
+                    >
+                        <Menu class="h-6 w-6" aria-hidden="true" />
+                    </button>
                 </div>
             </div>
         </header>
+
+        <Transition name="lp-drawer">
+            <div v-if="isDrawerOpen" class="lp-mobile-drawer">
+                <button
+                    type="button"
+                    class="lp-drawer-backdrop"
+                    aria-label="Tutup menu navigasi"
+                    @click="closeDrawer"
+                />
+                <aside
+                    id="lp-mobile-navigation"
+                    class="lp-drawer-panel lp-mobile-drawer-panel"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Menu navigasi"
+                >
+                    <div class="lp-mobile-drawer-header">
+                        <span class="lp-mobile-drawer-title">Menu</span>
+                        <button
+                            type="button"
+                            class="lp-mobile-drawer-close"
+                            aria-label="Tutup menu navigasi"
+                            @click="closeDrawer"
+                        >
+                            <X class="h-5 w-5" aria-hidden="true" />
+                        </button>
+                    </div>
+                    <nav
+                        class="lp-mobile-drawer-nav"
+                        aria-label="Navigasi utama"
+                    >
+                        <Link
+                            v-for="item in LANDING_NAV_ITEMS"
+                            :key="item.href"
+                            :href="item.href"
+                            :class="[
+                                'lp-mobile-drawer-link',
+                                isActive(item.href) ? 'is-active' : '',
+                            ]"
+                            @click="closeDrawer"
+                        >
+                            {{ item.label }}
+                        </Link>
+                    </nav>
+                    <Link
+                        href="/kontak"
+                        aria-label="Kontak Kami"
+                        :class="[
+                            'lp-header-contact',
+                            'lp-mobile-drawer-contact',
+                            isActive('/kontak') ? 'is-active' : '',
+                        ]"
+                        @click="closeDrawer"
+                    >
+                        <Phone class="h-4 w-4" aria-hidden="true" />
+                        <span>Kontak Kami</span>
+                    </Link>
+                </aside>
+            </div>
+        </Transition>
 
         <!-- Page Main Content -->
         <main class="flex-1">

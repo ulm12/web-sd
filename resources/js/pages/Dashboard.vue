@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
     Award,
     Building2,
     ExternalLink,
     Mail,
+    UserRoundCheck,
     Newspaper,
     Settings2,
 } from '@lucide/vue';
@@ -27,6 +28,7 @@ defineProps<{
         facilities: number;
         news: number;
         unreadMessages: number;
+        pendingUsers: number;
     };
     schoolName: string;
     recentNews: Array<{
@@ -44,6 +46,8 @@ defineProps<{
         created_at: string;
     }>;
 }>();
+
+const isAdmin = usePage().props.auth.user.is_admin;
 </script>
 
 <template>
@@ -144,6 +148,18 @@ defineProps<{
                 <p class="mt-3 text-3xl font-bold">
                     {{ stats.unreadMessages }}
                 </p>
+            </Link>
+
+            <Link
+                v-if="isAdmin"
+                href="/dashboard/persetujuan-akun"
+                class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
+            >
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-muted-foreground uppercase">Pendaftaran Menunggu</span>
+                    <UserRoundCheck class="h-5 w-5 text-[#E31721]" />
+                </div>
+                <p class="mt-3 text-3xl font-bold">{{ stats.pendingUsers }}</p>
             </Link>
         </div>
 

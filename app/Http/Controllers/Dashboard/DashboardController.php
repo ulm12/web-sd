@@ -21,6 +21,7 @@ class DashboardController extends Controller
                 'facilities' => Facility::count(),
                 'news' => News::count(),
                 'unreadMessages' => ContactMessage::where('is_read', false)->count(),
+                'pendingUsers' => \App\Models\User::whereNull('email_verified_at')->count(),
             ],
             'schoolName' => HomeSetting::current()->school_name,
             'recentNews' => News::query()

@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
+        $admin = User::firstOrCreate(
             ['email' => 'admin@sdn138janggabaru.sch.id'],
             [
                 'name' => 'Admin SDN 138/1 Jangga Baru',
@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        $admin->forceFill(['is_admin' => true])->save();
 
         $this->call([
             LandingContentSeeder::class,
