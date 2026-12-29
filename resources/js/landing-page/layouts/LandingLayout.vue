@@ -287,18 +287,6 @@ function isActive(href: string): boolean {
                                     {{ item.label }}
                                 </Link>
                             </li>
-                            <li>
-                                <Link
-                                    :href="
-                                        page.props.auth?.user
-                                            ? '/dashboard'
-                                            : '/login'
-                                    "
-                                    class="text-slate-400 transition hover:text-white"
-                                >
-                                    Dashboard Admin
-                                </Link>
-                            </li>
                         </ul>
                     </div>
 
