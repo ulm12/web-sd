@@ -251,6 +251,20 @@ function isActive(href: string): boolean {
                                 </svg>
                             </a>
                             <a
+                                v-if="settings.instagram_url"
+                                :href="settings.instagram_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="lp-social-icon"
+                                aria-label="Instagram"
+                                title="Instagram"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12 2.16c3.608 0 4.092.075 5.831.339a1.997 1.997 0 0 1 1.685 1.685c.264 1.739.339 2.223.339 5.831s-.075 4.092-.339 5.831a1.997 1.997 0 0 1-1.685 1.685c-1.739.264-2.223.339-5.831.339s-4.092-.075-5.831-.339a1.997 1.997 0 0 1-1.685-1.685c-.264-1.739-.339-2.223-.339-5.831s.075-4.092.339-5.<|/code_to_edit|>
+                                </svg>
+                            </a>
+                            <a
                                 v-if="settings.youtube_url"
                                 :href="settings.youtube_url"
                                 target="_blank"
