@@ -40,9 +40,16 @@ defineProps<{
             >
                 <div>
                     <p class="font-semibold">{{ user.name }}</p>
-                    <p class="text-sm text-muted-foreground">{{ user.email }}</p>
+                    <p class="text-sm text-muted-foreground">
+                        {{ user.email }}
+                    </p>
                     <p class="mt-1 text-xs text-muted-foreground">
-                        Mendaftar {{ new Date(user.created_at).toLocaleDateString('id-ID') }}
+                        Mendaftar
+                        {{
+                            new Date(user.created_at).toLocaleDateString(
+                                'id-ID',
+                            )
+                        }}
                     </p>
                 </div>
                 <Form
@@ -55,7 +62,10 @@ defineProps<{
                     </Button>
                 </Form>
             </div>
-            <p v-if="users.length === 0" class="p-8 text-center text-sm text-muted-foreground">
+            <p
+                v-if="users.length === 0"
+                class="p-8 text-center text-sm text-muted-foreground"
+            >
                 Tidak ada pendaftaran yang menunggu persetujuan.
             </p>
         </div>
