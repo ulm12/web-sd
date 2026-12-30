@@ -156,7 +156,10 @@ const isAdmin = usePage().props.auth.user.is_admin;
                 class="rounded-xl border border-border bg-card p-5 transition hover:border-[#E31721]/50"
             >
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted-foreground uppercase">Pendaftaran Menunggu</span>
+                    <span
+                        class="text-xs font-semibold text-muted-foreground uppercase"
+                        >Pendaftaran Menunggu</span
+                    >
                     <UserRoundCheck class="h-5 w-5 text-[#E31721]" />
                 </div>
                 <p class="mt-3 text-3xl font-bold">{{ stats.pendingUsers }}</p>

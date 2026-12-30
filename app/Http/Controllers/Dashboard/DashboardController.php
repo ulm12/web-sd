@@ -8,6 +8,7 @@ use App\Models\ContactMessage;
 use App\Models\Facility;
 use App\Models\HomeSetting;
 use App\Models\News;
+use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,7 +22,7 @@ class DashboardController extends Controller
                 'facilities' => Facility::count(),
                 'news' => News::count(),
                 'unreadMessages' => ContactMessage::where('is_read', false)->count(),
-                'pendingUsers' => \App\Models\User::whereNull('email_verified_at')->count(),
+                'pendingUsers' => User::whereNull('email_verified_at')->count(),
             ],
             'schoolName' => HomeSetting::current()->school_name,
             'recentNews' => News::query()
