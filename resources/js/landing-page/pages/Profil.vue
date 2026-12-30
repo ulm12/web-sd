@@ -152,7 +152,10 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                         <div class="lp-vision-copy">
                             <p class="lp-vision-label">VISI SEKOLAH</p>
                             <h2>{{ settings.vision }}</h2>
-                            <span class="lp-vision-rule" aria-hidden="true"></span>
+                            <span
+                                class="lp-vision-rule"
+                                aria-hidden="true"
+                            ></span>
                         </div>
                     </article>
 
@@ -161,8 +164,13 @@ const missionLines = computed(() => parseMissionLines(props.settings.mission));
                             <p class="lp-mission-label">MISI SEKOLAH</p>
                         </div>
                         <ol>
-                            <li v-for="(line, index) in missionLines" :key="index">
-                                <span class="lp-mission-number">{{ String(index + 1).padStart(2, '0') }}</span>
+                            <li
+                                v-for="(line, index) in missionLines"
+                                :key="index"
+                            >
+                                <span class="lp-mission-number">{{
+                                    String(index + 1).padStart(2, '0')
+                                }}</span>
                                 <p>{{ line }}</p>
                             </li>
                         </ol>

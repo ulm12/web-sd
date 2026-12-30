@@ -5,10 +5,11 @@ use App\Http\Controllers\Dashboard\ContactMessageController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\FacilityController;
 use App\Http\Controllers\Dashboard\NewsController;
-use App\Http\Controllers\Dashboard\UserApprovalController;
 use App\Http\Controllers\Dashboard\SchoolSettingController;
+use App\Http\Controllers\Dashboard\UserApprovalController;
 use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 // Public School Landing Pages (SDN 138/1 Jangga Baru)
 Route::get('/', [LandingController::class, 'beranda'])->name('home');
@@ -20,7 +21,7 @@ Route::get('/berita/{news:slug}', [LandingController::class, 'beritaDetail'])->n
 Route::get('/kontak', [LandingController::class, 'kontak'])->name('landing.kontak');
 Route::post('/kontak', [LandingController::class, 'kirimPesan'])->name('landing.kontak.send');
 
-Route::middleware('auth')->get('/approval-menunggu', fn () => \Inertia\Inertia::render('auth/PendingApproval'))
+Route::middleware('auth')->get('/approval-menunggu', fn () => Inertia::render('auth/PendingApproval'))
     ->name('approval.pending');
 // Admin Dashboard CMS
 Route::middleware(['auth', 'approved'])->group(function () {

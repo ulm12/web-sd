@@ -15,8 +15,8 @@ defineOptions({
     <Head title="Menunggu Persetujuan" />
     <div class="space-y-5 text-center">
         <p class="text-sm leading-6 text-muted-foreground">
-            Pendaftaranmu berhasil dan sedang menunggu persetujuan admin.
-            Kamu dapat menggunakan akun setelah disetujui.
+            Pendaftaranmu berhasil dan sedang menunggu persetujuan admin. Kamu
+            dapat menggunakan akun setelah disetujui.
         </p>
         <Link :href="logout()" method="post" as="button">
             <Button variant="outline">Keluar</Button>
